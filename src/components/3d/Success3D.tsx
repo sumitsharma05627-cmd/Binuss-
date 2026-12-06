@@ -95,12 +95,13 @@ export const Success3D: React.FC = () => {
     scene.add(dirLight);
 
     let animId: number;
-    let clock = new THREE.Clock();
+    const timer = new THREE.Timer();
 
-    const animate = () => {
+    const animate = (timestamp?: number) => {
       animId = requestAnimationFrame(animate);
-      const delta = clock.getDelta();
-      const elapsed = clock.getElapsedTime();
+      timer.update(timestamp);
+      const delta = timer.getDelta();
+      const elapsed = timer.getElapsed();
 
       crystal.rotation.y += delta * 1.5;
       crystal.rotation.x += delta * 0.8;

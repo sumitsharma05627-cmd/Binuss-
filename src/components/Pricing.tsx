@@ -91,7 +91,7 @@ export const Pricing: React.FC<PricingProps> = ({
       ref={ref as React.RefObject<HTMLElement>}
       id="plans"
       aria-label="GWL WebLab Growth Plans & Pricing"
-      className={`relative py-24 sm:py-32 overflow-hidden border-t ${
+      className={`relative py-16 sm:py-28 overflow-hidden border-t ${
         isLight ? 'border-slate-200 bg-slate-50/50' : 'border-white/10'
       }`}
     >
@@ -147,7 +147,7 @@ export const Pricing: React.FC<PricingProps> = ({
             initial={{ opacity: 0, scale: 0.95 }}
             animate={stage >= 3 ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.5, delay: 0.15 }}
-            className={`inline-flex items-center p-1.5 rounded-full border-2 shadow-xl backdrop-blur-2xl ${
+            className={`flex flex-col sm:inline-flex sm:flex-row items-stretch sm:items-center w-full sm:w-auto max-w-md sm:max-w-none mx-auto p-1.5 rounded-2xl sm:rounded-full gap-1.5 sm:gap-0 border-2 shadow-xl backdrop-blur-2xl ${
               isLight
                 ? 'bg-slate-100 border-slate-300'
                 : 'bg-slate-950/95 border-white/20'
@@ -156,7 +156,7 @@ export const Pricing: React.FC<PricingProps> = ({
             <button
               type="button"
               onClick={() => setActiveCategory('web')}
-              className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer flex items-center gap-2 ${
+              className={`min-h-[44px] px-4 sm:px-5 py-2.5 rounded-xl sm:rounded-full text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer flex items-center justify-center gap-2 ${
                 activeCategory === 'web'
                   ? 'bg-gradient-to-r from-emerald-400 via-teal-400 to-emerald-500 text-slate-950 font-black shadow-lg shadow-emerald-500/30'
                   : isLight
@@ -164,10 +164,10 @@ export const Pricing: React.FC<PricingProps> = ({
                   : 'text-neutral-300 hover:text-white hover:bg-white/10'
               }`}
             >
-              <Zap className="w-4 h-4" />
+              <Zap className="w-4 h-4 shrink-0" />
               <span>Web & Business Engineering</span>
               <span
-                className={`text-[10px] px-2 py-0.5 rounded-full font-mono font-extrabold ${
+                className={`text-[10px] px-2 py-0.5 rounded-full font-mono font-extrabold shrink-0 ${
                   isLight
                     ? 'bg-emerald-100 text-emerald-900 border border-emerald-300'
                     : 'bg-slate-950/20 text-slate-950'
@@ -180,7 +180,7 @@ export const Pricing: React.FC<PricingProps> = ({
             <button
               type="button"
               onClick={() => setActiveCategory('creator')}
-              className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer flex items-center gap-2 relative ${
+              className={`min-h-[44px] px-4 sm:px-5 py-2.5 rounded-xl sm:rounded-full text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer flex items-center justify-center gap-2 relative ${
                 activeCategory === 'creator'
                   ? 'bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 text-white font-black shadow-lg shadow-pink-500/35'
                   : isLight
@@ -188,9 +188,9 @@ export const Pricing: React.FC<PricingProps> = ({
                   : 'text-neutral-300 hover:text-white hover:bg-white/10'
               }`}
             >
-              <Video className="w-4 h-4 text-pink-400" />
+              <Video className="w-4 h-4 text-pink-400 shrink-0" />
               <span>Creator Hubs & Partnerships</span>
-              <span className="text-[10px] px-2 py-0.5 rounded-full bg-pink-500/30 text-pink-100 font-mono font-extrabold">
+              <span className="text-[10px] px-2 py-0.5 rounded-full bg-pink-500/30 text-pink-100 font-mono font-extrabold shrink-0">
                 HOT
               </span>
             </button>
@@ -202,53 +202,53 @@ export const Pricing: React.FC<PricingProps> = ({
           initial={{ opacity: 0, y: 15 }}
           animate={stage >= 3 ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-3.5 mb-14 max-w-5xl mx-auto"
+          className="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-3.5 mb-10 sm:mb-14 max-w-5xl mx-auto"
         >
           <div
-            className={`flex items-center gap-2.5 px-4 py-3 rounded-2xl border-2 text-xs shadow-md ${
+            className={`flex items-center gap-2 sm:gap-2.5 px-3 sm:px-4 py-2.5 sm:py-3 rounded-2xl border-2 text-[11px] sm:text-xs shadow-md ${
               isLight
                 ? 'bg-white border-slate-300 text-slate-900'
                 : 'bg-[#0b101d] border-white/10 text-white'
             }`}
           >
             <Code2 className={`w-4 h-4 shrink-0 ${isLight ? 'text-emerald-600' : 'text-emerald-400'}`} />
-            <span className={`font-bold ${isLight ? 'text-slate-950' : 'text-white'}`}>
+            <span className={`font-bold leading-snug ${isLight ? 'text-slate-950' : 'text-white'}`}>
               100% Code Ownership
             </span>
           </div>
           <div
-            className={`flex items-center gap-2.5 px-4 py-3 rounded-2xl border-2 text-xs shadow-md ${
+            className={`flex items-center gap-2 sm:gap-2.5 px-3 sm:px-4 py-2.5 sm:py-3 rounded-2xl border-2 text-[11px] sm:text-xs shadow-md ${
               isLight
                 ? 'bg-white border-slate-300 text-slate-900'
                 : 'bg-[#0b101d] border-white/10 text-white'
             }`}
           >
             <Zap className={`w-4 h-4 shrink-0 ${isLight ? 'text-amber-600' : 'text-amber-400'}`} />
-            <span className={`font-bold ${isLight ? 'text-slate-950' : 'text-white'}`}>
+            <span className={`font-bold leading-snug ${isLight ? 'text-slate-950' : 'text-white'}`}>
               Sub-Second Load Speeds
             </span>
           </div>
           <div
-            className={`flex items-center gap-2.5 px-4 py-3 rounded-2xl border-2 text-xs shadow-md ${
+            className={`flex items-center gap-2 sm:gap-2.5 px-3 sm:px-4 py-2.5 sm:py-3 rounded-2xl border-2 text-[11px] sm:text-xs shadow-md ${
               isLight
                 ? 'bg-white border-slate-300 text-slate-900'
                 : 'bg-[#0b101d] border-white/10 text-white'
             }`}
           >
             <ShieldCheck className={`w-4 h-4 shrink-0 ${isLight ? 'text-teal-600' : 'text-teal-400'}`} />
-            <span className={`font-bold ${isLight ? 'text-slate-950' : 'text-white'}`}>
+            <span className={`font-bold leading-snug ${isLight ? 'text-slate-950' : 'text-white'}`}>
               Zero Hidden Charges
             </span>
           </div>
           <div
-            className={`flex items-center gap-2.5 px-4 py-3 rounded-2xl border-2 text-xs shadow-md ${
+            className={`flex items-center gap-2 sm:gap-2.5 px-3 sm:px-4 py-2.5 sm:py-3 rounded-2xl border-2 text-[11px] sm:text-xs shadow-md ${
               isLight
                 ? 'bg-white border-slate-300 text-slate-900'
                 : 'bg-[#0b101d] border-white/10 text-white'
             }`}
           >
             <Clock className={`w-4 h-4 shrink-0 ${isLight ? 'text-sky-600' : 'text-sky-400'}`} />
-            <span className={`font-bold ${isLight ? 'text-slate-950' : 'text-white'}`}>
+            <span className={`font-bold leading-snug ${isLight ? 'text-slate-950' : 'text-white'}`}>
               Guaranteed Milestones
             </span>
           </div>
@@ -416,14 +416,14 @@ export const Pricing: React.FC<PricingProps> = ({
           <div className="space-y-8 mb-16">
             {/* Filter by Goal */}
             <div className="flex items-center justify-center gap-2 mb-8 flex-wrap">
-              <span className="text-xs text-neutral-300 data-[theme=clean-light]:text-slate-700 font-bold mr-2">
+              <span className="text-xs text-neutral-300 data-[theme=clean-light]:text-slate-700 font-bold mr-1">
                 Filter by Goal:
               </span>
-              <div className="inline-flex items-center p-1.5 rounded-full bg-slate-950/90 data-[theme=clean-light]:bg-slate-100 border-2 border-white/20 data-[theme=clean-light]:border-slate-300 text-xs shadow-lg">
+              <div className="flex flex-wrap items-center justify-center gap-1 p-1.5 rounded-2xl sm:rounded-full max-w-full bg-slate-950/90 data-[theme=clean-light]:bg-slate-100 border-2 border-white/20 data-[theme=clean-light]:border-slate-300 text-xs shadow-lg">
                 <button
                   type="button"
                   onClick={() => setCreatorRoleFilter('all')}
-                  className={`px-3.5 py-1.5 rounded-full font-bold transition-all cursor-pointer ${
+                  className={`min-h-[38px] px-3.5 py-1.5 rounded-xl sm:rounded-full font-bold transition-all cursor-pointer ${
                     creatorRoleFilter === 'all'
                       ? 'bg-pink-500 text-white shadow-md'
                       : 'text-neutral-300 data-[theme=clean-light]:text-slate-700 hover:text-white'
@@ -434,7 +434,7 @@ export const Pricing: React.FC<PricingProps> = ({
                 <button
                   type="button"
                   onClick={() => setCreatorRoleFilter('creators')}
-                  className={`px-3.5 py-1.5 rounded-full font-bold transition-all cursor-pointer ${
+                  className={`min-h-[38px] px-3.5 py-1.5 rounded-xl sm:rounded-full font-bold transition-all cursor-pointer ${
                     creatorRoleFilter === 'creators'
                       ? 'bg-pink-500 text-white shadow-md'
                       : 'text-neutral-300 data-[theme=clean-light]:text-slate-700 hover:text-white'
@@ -445,7 +445,7 @@ export const Pricing: React.FC<PricingProps> = ({
                 <button
                   type="button"
                   onClick={() => setCreatorRoleFilter('brands')}
-                  className={`px-3.5 py-1.5 rounded-full font-bold transition-all cursor-pointer ${
+                  className={`min-h-[38px] px-3.5 py-1.5 rounded-xl sm:rounded-full font-bold transition-all cursor-pointer ${
                     creatorRoleFilter === 'brands'
                       ? 'bg-pink-500 text-white shadow-md'
                       : 'text-neutral-300 data-[theme=clean-light]:text-slate-700 hover:text-white'
@@ -661,16 +661,16 @@ export const Pricing: React.FC<PricingProps> = ({
             </p>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0 flex-wrap">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0 w-full sm:w-auto">
             <button
               onClick={onRequestCustomPlan}
-              className="px-6 py-3 rounded-full text-sm font-black text-slate-950 bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 transition-all cursor-pointer shadow-lg shadow-emerald-500/25 hover:scale-105"
+              className="min-h-[46px] px-6 py-3 rounded-full text-sm font-black text-slate-950 bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 transition-all cursor-pointer shadow-lg shadow-emerald-500/25 hover:scale-105 text-center"
             >
               {t.pricing.customPlanBtn || 'Request Custom Plan'}
             </button>
             <a
-              href="#builder"
-              className={`px-5 py-3 rounded-full text-sm font-bold transition-all flex items-center gap-2 hover:scale-105 ${
+              href="#plan-builder"
+              className={`min-h-[46px] px-5 py-3 rounded-full text-sm font-bold transition-all flex items-center justify-center gap-2 hover:scale-105 ${
                 isLight
                   ? 'text-slate-900 bg-slate-100 hover:bg-slate-200 border border-slate-300'
                   : 'text-white bg-white/10 hover:bg-white/20 border border-white/20'

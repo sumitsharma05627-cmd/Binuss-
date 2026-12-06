@@ -460,8 +460,8 @@ export const DoubtResolverChatbot: React.FC = () => {
 
   return (
     <>
-      {/* Floating Trigger Button (Bottom Right, safely elevated on mobile above sticky action bars) */}
-      <div className="fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-40 flex items-center pointer-events-auto">
+      {/* Floating Trigger Button (Compact circular FAB on mobile above sticky bar; full pill on sm+ above WhatsApp) */}
+      <div className="fixed bottom-[4.75rem] right-3.5 sm:right-6 z-40 flex items-center pointer-events-auto">
         <button
           type="button"
           onClick={() => {
@@ -469,7 +469,7 @@ export const DoubtResolverChatbot: React.FC = () => {
             setIsMinimized(false);
           }}
           aria-label="Open AI Doubt Resolver Chatbot"
-          className="group relative flex items-center gap-2.5 px-4 py-3 rounded-full glass-card theme-card-bg border border-emerald-500/40 text-white font-bold text-xs sm:text-sm shadow-[0_8px_30px_rgba(16,185,129,0.35)] hover:shadow-[0_12px_40px_rgba(16,185,129,0.55)] transition-all transform hover:-translate-y-1 cursor-pointer"
+          className="group relative flex items-center justify-center sm:justify-start sm:gap-2.5 w-12 h-12 sm:w-auto sm:h-auto sm:px-4 sm:py-2.5 rounded-full glass-card theme-card-bg border border-emerald-500/40 text-white font-bold text-xs sm:text-sm shadow-[0_8px_30px_rgba(16,185,129,0.35)] hover:shadow-[0_12px_40px_rgba(16,185,129,0.55)] transition-all transform hover:-translate-y-1 cursor-pointer"
         >
           {/* Avatar Icon */}
           <div className="relative flex items-center justify-center w-7 h-7 rounded-full bg-emerald-500/20 border border-emerald-500/50 text-emerald-400">
@@ -478,19 +478,19 @@ export const DoubtResolverChatbot: React.FC = () => {
             <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-slate-900 animate-pulse" />
           </div>
 
-          <div className="flex flex-col text-left">
-            <span className="text-[11px] sm:text-xs font-display font-extrabold tracking-wide text-white flex items-center gap-1">
+          <div className="hidden sm:flex flex-col text-left">
+            <span className="text-xs font-display font-extrabold tracking-wide text-white flex items-center gap-1">
               <span>Ask AI Assistant</span>
               <Sparkles className="w-3 h-3 text-amber-400" />
             </span>
-            <span className="text-[9px] font-mono text-emerald-400 hidden sm:inline">
+            <span className="text-[9px] font-mono text-emerald-400">
               Resolve Common Doubts
             </span>
           </div>
 
           {/* Unread notification badge */}
           {hasUnread && !isOpen && (
-            <span className="absolute -top-1.5 -right-1.5 px-1.5 py-0.5 rounded-full bg-emerald-500 text-slate-950 font-bold text-[9px] shadow-sm animate-bounce">
+            <span className="absolute -top-1 -right-1 px-1.5 py-0.5 rounded-full bg-emerald-500 text-slate-950 font-bold text-[9px] shadow-sm animate-bounce">
               1
             </span>
           )}
@@ -506,11 +506,11 @@ export const DoubtResolverChatbot: React.FC = () => {
               opacity: 1,
               y: 0,
               scale: 1,
-              height: isMinimized ? '60px' : '520px'
+              height: isMinimized ? '60px' : 'min(78dvh, 520px)'
             }}
             exit={{ opacity: 0, y: 25, scale: 0.95 }}
             transition={{ duration: 0.2 }}
-            className="fixed bottom-20 sm:bottom-20 right-3 sm:right-6 z-50 w-[calc(100vw-1.5rem)] sm:w-[420px] max-h-[calc(100vh-6rem)] rounded-3xl chatbot-modal-window flex flex-col overflow-hidden backdrop-blur-2xl"
+            className="fixed inset-x-2 bottom-2 sm:inset-x-auto sm:bottom-20 sm:right-6 z-50 sm:w-[420px] max-h-[calc(100dvh-5rem)] rounded-3xl chatbot-modal-window flex flex-col overflow-hidden backdrop-blur-2xl"
           >
             {/* Window Header */}
             <div className="px-4 py-3 chatbot-window-header flex items-center justify-between shrink-0">
@@ -535,12 +535,13 @@ export const DoubtResolverChatbot: React.FC = () => {
               </div>
 
               {/* Controls */}
-              <div className="flex items-center gap-1">
+              <div className="flex items-center gap-0.5">
                 <button
                   type="button"
                   onClick={handleClearChat}
                   title="Clear conversation"
-                  className="p-1.5 rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
+                  aria-label="Clear conversation"
+                  className="min-w-[38px] min-h-[38px] flex items-center justify-center rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
                 </button>
@@ -548,7 +549,8 @@ export const DoubtResolverChatbot: React.FC = () => {
                   type="button"
                   onClick={() => setIsMinimized((prev) => !prev)}
                   title={isMinimized ? 'Expand window' : 'Minimize window'}
-                  className="p-1.5 rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
+                  aria-label={isMinimized ? 'Expand window' : 'Minimize window'}
+                  className="min-w-[38px] min-h-[38px] flex items-center justify-center rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
                 >
                   {isMinimized ? (
                     <Maximize2 className="w-3.5 h-3.5" />
@@ -560,7 +562,8 @@ export const DoubtResolverChatbot: React.FC = () => {
                   type="button"
                   onClick={() => setIsOpen(false)}
                   title="Close chat"
-                  className="p-1.5 rounded-lg hover:bg-rose-500/20 hover:text-rose-400 transition-colors cursor-pointer"
+                  aria-label="Close chat"
+                  className="min-w-[38px] min-h-[38px] flex items-center justify-center rounded-lg hover:bg-rose-500/20 hover:text-rose-400 transition-colors cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -681,8 +684,9 @@ export const DoubtResolverChatbot: React.FC = () => {
                   <button
                     type="submit"
                     disabled={!inputValue.trim() || isLoading}
-                    className="p-2.5 rounded-xl theme-btn-primary transition-all disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center shrink-0 shadow-md"
+                    className="min-w-[44px] min-h-[44px] p-2.5 rounded-xl theme-btn-primary transition-all disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer flex items-center justify-center shrink-0 shadow-md"
                     title="Send message"
+                    aria-label="Send message"
                   >
                     <Send className="w-4 h-4" />
                   </button>

@@ -160,7 +160,7 @@ export const GwlLogo: React.FC<GwlLogoProps> = ({
 
         {showSubtitle && (
           <span
-            className={`font-mono tracking-wider uppercase leading-tight mt-1 flex items-center gap-1 ${sizeConfig.subText} ${
+            className={`hidden sm:flex font-mono tracking-wider uppercase leading-tight mt-1 items-center gap-1 ${sizeConfig.subText} ${
               isLight ? 'text-slate-600' : 'text-neutral-400'
             }`}
           >

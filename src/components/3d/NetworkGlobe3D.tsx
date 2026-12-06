@@ -140,12 +140,13 @@ export const NetworkGlobe3D: React.FC<NetworkGlobe3DProps> = ({ isVisible = true
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
 
     let animId: number;
-    let clock = new THREE.Clock();
+    const timer = new THREE.Timer();
     let entranceProgress = isVisibleRef.current ? 0.3 : 0.0;
 
-    const animate = () => {
+    const animate = (timestamp?: number) => {
       animId = requestAnimationFrame(animate);
-      const delta = clock.getDelta();
+      timer.update(timestamp);
+      const delta = timer.getDelta();
 
       // Synchronized entrance progress
       const targetProgress = isVisibleRef.current ? 1.0 : 0.0;

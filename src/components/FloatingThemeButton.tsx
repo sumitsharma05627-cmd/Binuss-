@@ -60,7 +60,7 @@ export const FloatingThemeButton: React.FC = () => {
     <div
       ref={containerRef}
       id="floating-theme-button-container"
-      className="fixed bottom-20 sm:bottom-20 right-6 z-40 flex flex-col items-end pointer-events-auto"
+      className="hidden md:flex fixed bottom-[8.75rem] right-6 z-40 flex-col items-end pointer-events-auto"
     >
       {/* Floating Theme Menu Popover */}
       <AnimatePresence>

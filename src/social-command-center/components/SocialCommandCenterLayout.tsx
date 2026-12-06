@@ -160,41 +160,47 @@ export const SocialCommandCenterLayout: React.FC<SocialCommandCenterLayoutProps>
       isLight ? 'bg-slate-50 text-slate-900' : 'bg-[#05070c] text-slate-100'
     }`}>
       {/* GLOBAL TOP ANNOUNCEMENT BAR */}
-      <div className={`border-b px-4 py-2 flex items-center justify-between text-xs transition-colors ${
-        isLight 
-          ? 'bg-white border-slate-200 text-slate-700' 
+      <div className={`border-b px-3 sm:px-4 py-2 flex items-center justify-between gap-2 text-xs transition-colors ${
+        isLight
+          ? 'bg-white border-slate-200 text-slate-700'
           : 'bg-gradient-to-r from-blue-950/70 via-indigo-950/70 to-slate-950 border-indigo-900/40 text-slate-200'
       }`}>
-        <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="font-bold text-cyan-400">Gwalior Web Labs – Social Command Center</span>
-          <span className="hidden sm:inline text-slate-400">| Flagship Social Media Management Suite</span>
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" />
+          <span className="font-bold text-cyan-600 dark:text-cyan-400 truncate">
+            <span className="sm:hidden">GWL Social Command</span>
+            <span className="hidden sm:inline">Gwalior Web Labs – Social Command Center</span>
+          </span>
+          <span className="hidden lg:inline text-slate-400 truncate">| Flagship Social Media Management Suite</span>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
+            type="button"
             onClick={() => setIsHelpOpen(true)}
-            className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all border cursor-pointer ${
+            className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all border cursor-pointer whitespace-nowrap ${
               isLight
                 ? 'bg-slate-100 hover:bg-slate-200 border-slate-300 text-slate-800'
                 : 'bg-slate-800/80 hover:bg-slate-700 border-slate-700 text-slate-200'
             }`}
             title="Open Documentation & Help Desk"
           >
-            <HelpCircle className="w-3.5 h-3.5 text-cyan-400" />
+            <HelpCircle className="w-3.5 h-3.5 text-cyan-500 dark:text-cyan-400 shrink-0" />
             <span className="hidden sm:inline">Help & Docs</span>
           </button>
 
           <button
+            type="button"
             onClick={onBackToWebsite}
-            className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition-all border cursor-pointer ${
+            className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-all border cursor-pointer whitespace-nowrap ${
               isLight
                 ? 'bg-slate-100 hover:bg-slate-200 border-slate-300 text-slate-800'
                 : 'bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-200 hover:text-white border-indigo-500/30'
             }`}
           >
-            <Globe className="w-3.5 h-3.5 text-emerald-400" />
-            <span>Switch to Agency Website &rarr;</span>
+            <Globe className="w-3.5 h-3.5 text-emerald-500 dark:text-emerald-400 shrink-0" />
+            <span className="sm:hidden">Agency</span>
+            <span className="hidden sm:inline">Switch to Agency Website &rarr;</span>
           </button>
         </div>
       </div>
@@ -216,7 +222,7 @@ export const SocialCommandCenterLayout: React.FC<SocialCommandCenterLayoutProps>
                   isLight ? 'bg-slate-100 border-slate-200' : 'bg-slate-950 border-slate-700/80'
                 }`}>
                   <img
-                    src="/assets/aistudio/Gemini_Generated_Image_b1kwab1kwab1kwab_83d54e8a.png"
+                    src="/assets/gwl-crest.webp"
                     alt="GWL Crest"
                     className="w-full h-full object-contain"
                   />
@@ -235,7 +241,7 @@ export const SocialCommandCenterLayout: React.FC<SocialCommandCenterLayoutProps>
                 isLight ? 'bg-slate-100 border-slate-200' : 'bg-slate-950 border-slate-700/80'
               }`}>
                 <img
-                  src="/assets/aistudio/Gemini_Generated_Image_b1kwab1kwab1kwab_83d54e8a.png"
+                  src="/assets/gwl-crest.webp"
                   alt="GWL Crest"
                   className="w-full h-full object-contain"
                 />
@@ -411,7 +417,7 @@ export const SocialCommandCenterLayout: React.FC<SocialCommandCenterLayoutProps>
               }`}>
                 <div className="flex items-center gap-2">
                   <img
-                    src="/assets/aistudio/Gemini_Generated_Image_b1kwab1kwab1kwab_83d54e8a.png"
+                    src="/assets/gwl-crest.webp"
                     alt="Logo"
                     className="w-8 h-8 object-contain"
                   />
@@ -505,8 +511,10 @@ export const SocialCommandCenterLayout: React.FC<SocialCommandCenterLayoutProps>
             {/* Left: Mobile trigger & Workspace Selector */}
             <div className="flex items-center gap-3">
               <button
+                type="button"
                 onClick={() => setIsMobileSidebarOpen(true)}
-                className={`md:hidden p-2 rounded-xl border ${
+                aria-label="Open sidebar navigation"
+                className={`md:hidden min-h-[42px] min-w-[42px] flex items-center justify-center rounded-xl border cursor-pointer ${
                   isLight
                     ? 'bg-slate-100 border-slate-200 text-slate-700 hover:text-slate-950'
                     : 'bg-slate-800 border-slate-700 text-slate-400 hover:text-white'

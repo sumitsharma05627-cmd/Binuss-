@@ -15,11 +15,11 @@ export const BeforeAfterSection: React.FC = () => {
       ref={ref as React.RefObject<HTMLElement>}
       id="before-after"
       aria-label="Before and After Transformation"
-      className="relative py-24 sm:py-32 overflow-hidden border-t border-white/5 bg-[#050811]/90"
+      className="relative py-16 sm:py-28 overflow-hidden border-t border-white/5 bg-[#050811]/90"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-16">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={stage >= 2 ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
@@ -64,15 +64,15 @@ export const BeforeAfterSection: React.FC = () => {
               className="rounded-2xl bg-[#090e1b] border border-white/5 overflow-hidden backdrop-blur-md"
             >
               {/* Category Header */}
-              <div className="px-6 py-3 bg-white/[0.02] border-b border-white/5 text-xs font-mono uppercase tracking-wider text-neutral-400 flex items-center justify-between">
+              <div className="px-4 sm:px-6 py-3 bg-white/[0.02] border-b border-white/5 text-xs font-mono uppercase tracking-wider text-neutral-400 flex items-center justify-between gap-2">
                 <span>{item.category}</span>
-                <span className="text-[10px] text-emerald-400 font-bold">GWL WEBLAB UPGRADE</span>
+                <span className="text-[10px] text-emerald-400 font-bold shrink-0">GWL WEBLAB UPGRADE</span>
               </div>
 
               {/* Side by Side */}
               <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-white/5">
                 {/* Before */}
-                <div className="p-6 bg-rose-950/[0.07] flex items-start gap-3">
+                <div className="p-4 sm:p-6 bg-rose-950/[0.07] flex items-start gap-3">
                   <XCircle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
                   <div>
                     <div className="text-xs font-bold text-rose-300 uppercase tracking-wider mb-1">
@@ -85,7 +85,7 @@ export const BeforeAfterSection: React.FC = () => {
                 </div>
 
                 {/* After */}
-                <div className="p-6 bg-emerald-950/[0.12] flex items-start gap-3">
+                <div className="p-4 sm:p-6 bg-emerald-950/[0.12] flex items-start gap-3">
                   <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
                   <div>
                     <div className="text-xs font-bold text-emerald-300 uppercase tracking-wider mb-1">

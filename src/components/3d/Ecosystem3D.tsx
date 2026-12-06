@@ -139,13 +139,14 @@ export const Ecosystem3D: React.FC<Ecosystem3DProps> = ({
     container.addEventListener('mousemove', handlePointerMove);
 
     let animId: number;
-    let clock = new THREE.Clock();
+    const timer = new THREE.Timer();
     let entranceProgress = isVisibleRef.current ? 0.3 : 0.0;
 
-    const animate = () => {
+    const animate = (timestamp?: number) => {
       animId = requestAnimationFrame(animate);
-      const delta = clock.getDelta();
-      const elapsed = clock.getElapsedTime();
+      timer.update(timestamp);
+      const delta = timer.getDelta();
+      const elapsed = timer.getElapsed();
 
       // Synchronized entrance progression
       const targetProgress = isVisibleRef.current ? 1.0 : 0.0;

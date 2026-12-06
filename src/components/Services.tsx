@@ -68,7 +68,7 @@ export const Services: React.FC<ServicesProps> = ({ onSelectServiceForInquiry })
       ref={ref as React.RefObject<HTMLElement>}
       id="services"
       aria-label="GWL Weblab Services"
-      className="relative py-24 sm:py-32 overflow-hidden"
+      className="relative py-16 sm:py-28 overflow-hidden"
     >
       {/* Background Ambient Glow */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[500px] bg-emerald-500/[0.04] [data-theme='clean-light']:hidden rounded-full blur-[140px] pointer-events-none -z-10" />
@@ -113,7 +113,7 @@ export const Services: React.FC<ServicesProps> = ({ onSelectServiceForInquiry })
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.1 }}
             transition={{ duration: 0.6, delay: 0.15 }}
-            className="mt-8 flex flex-wrap items-center justify-center gap-2 p-1.5 rounded-full bg-slate-950/60 [data-theme='clean-light']:bg-white [data-theme='clean-light']:border-slate-200 [data-theme='clean-light']:shadow-sm border border-white/10 backdrop-blur-xl w-fit mx-auto"
+            className="mt-7 sm:mt-8 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 p-1.5 rounded-2xl sm:rounded-full max-w-full bg-slate-950/60 [data-theme='clean-light']:bg-white [data-theme='clean-light']:border-slate-200 [data-theme='clean-light']:shadow-sm border border-white/10 backdrop-blur-xl w-fit mx-auto"
           >
             {filterTabs.map((tab) => {
               const isActive = activeCategory === tab.id;
@@ -122,7 +122,7 @@ export const Services: React.FC<ServicesProps> = ({ onSelectServiceForInquiry })
                 <button
                   key={tab.id}
                   onClick={() => setActiveCategory(tab.id)}
-                  className={`relative px-4 py-1.5 rounded-full text-xs font-semibold transition-all duration-300 flex items-center gap-2 cursor-pointer ${
+                  className={`relative min-h-[38px] px-3 sm:px-4 py-1.5 rounded-xl sm:rounded-full text-xs font-semibold transition-all duration-300 flex items-center gap-1.5 sm:gap-2 cursor-pointer ${
                     isActive
                       ? isCreator
                         ? 'text-white font-bold shadow-md shadow-pink-500/30'
@@ -215,16 +215,16 @@ export const Services: React.FC<ServicesProps> = ({ onSelectServiceForInquiry })
             </div>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0 w-full sm:w-auto">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 shrink-0 w-full sm:w-auto">
             <a
               href="#plan-builder"
-              className="w-full sm:w-auto px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-emerald-300 bg-emerald-950/60 border border-emerald-500/40 hover:bg-emerald-900/60 [data-theme='clean-light']:bg-emerald-50 [data-theme='clean-light']:text-emerald-700 [data-theme='clean-light']:border-emerald-300 transition-colors text-center cursor-pointer"
+              className="w-full sm:w-auto min-h-[44px] flex items-center justify-center px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-emerald-300 bg-emerald-950/60 border border-emerald-500/40 hover:bg-emerald-900/60 [data-theme='clean-light']:bg-emerald-50 [data-theme='clean-light']:text-emerald-700 [data-theme='clean-light']:border-emerald-300 transition-colors text-center cursor-pointer"
             >
               Build Custom Plan
             </a>
             <a
               href="#contact"
-              className="w-full sm:w-auto px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold theme-btn-primary transition-all flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-500/20 text-center cursor-pointer"
+              className="w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold theme-btn-primary transition-all flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-500/20 text-center cursor-pointer"
             >
               <span>Consult an Engineer</span>
               <ArrowRight className="w-3.5 h-3.5" />

@@ -1,9 +1,6 @@
-import React, { Suspense, lazy } from 'react';
-import { ArrowRight, Sparkles, ShieldCheck, Zap, Box, Layers } from 'lucide-react';
-import { HeroCore2D } from './2d/HeroCore2D';
-import { useSectionSequence } from '../context/ScrollSequenceContext';
-import { useLanguage } from '../context/LanguageContext';
-import { useTheme } from '../context/ThemeContext';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
+import { ArrowRight, Maximize2, Minimize2 } from 'lucide-react';
+import type { WorkstationDemoId } from './3d/HeroCore3D';
 
 const HeroCore3D = lazy(() =>
   import('./3d/HeroCore3D').then((m) => ({ default: m.HeroCore3D }))
@@ -14,174 +11,205 @@ interface HeroProps {
   onViewPlans: () => void;
 }
 
+const SCREEN_PRESETS: { id: WorkstationDemoId; label: string }[] = [
+  { id: 'studio', label: 'Studio Site' },
+  { id: 'academy', label: 'Academy Portal' },
+  { id: 'clinic', label: 'Clinic Booking' }
+];
+
+const WorkstationPlaceholder: React.FC = () => (
+  <div className="w-full h-full flex items-center justify-center p-4">
+    <div className="w-full max-w-md rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#11151e] p-5 shadow-xs">
+      <div className="flex items-center gap-1.5 mb-4">
+        <span className="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-700" />
+        <span className="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-700" />
+        <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/70" />
+        <span className="ml-2 text-[11px] font-medium text-slate-400">gwlweblab.com</span>
+      </div>
+      <div className="rounded-xl bg-slate-950 p-5 text-white mb-4">
+        <div className="text-[11px] font-semibold tracking-wider uppercase text-emerald-400 mb-2">
+          Live Studio Workstation
+        </div>
+        <div className="font-display font-bold text-xl leading-snug mb-3">
+          Sub-second websites built to convert.
+        </div>
+        <div className="h-1.5 w-2/3 rounded-full bg-emerald-500/30 overflow-hidden">
+          <div className="h-full w-4/5 rounded-full bg-emerald-400" />
+        </div>
+      </div>
+      <div className="grid grid-cols-3 gap-2.5 text-center">
+        <div className="rounded-lg bg-slate-50 dark:bg-white/5 py-2.5 px-2">
+          <div className="text-sm font-bold text-slate-900 dark:text-white tabular-nums">99</div>
+          <div className="text-[11px] text-slate-500 dark:text-slate-400">Speed</div>
+        </div>
+        <div className="rounded-lg bg-slate-50 dark:bg-white/5 py-2.5 px-2">
+          <div className="text-sm font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">0.6s</div>
+          <div className="text-[11px] text-slate-500 dark:text-slate-400">Load</div>
+        </div>
+        <div className="rounded-lg bg-slate-50 dark:bg-white/5 py-2.5 px-2">
+          <div className="text-sm font-bold text-slate-900 dark:text-white tabular-nums">#1</div>
+          <div className="text-[11px] text-slate-500 dark:text-slate-400">Local SEO</div>
+        </div>
+      </div>
+    </div>
+  </div>
+);
+
 export const Hero: React.FC<HeroProps> = ({ onStartProject, onViewPlans }) => {
-  const { ref, isVisible, stage } = useSectionSequence('hero');
-  const { t } = useLanguage();
-  const { theme, themeConfig } = useTheme();
-  const isLight = theme === 'clean-light' || !themeConfig.isDark;
-  const [visualMode, setVisualMode] = React.useState<'3d' | '2d'>('3d');
+  const [mount3D, setMount3D] = useState(false);
+  const [activeDemo, setActiveDemo] = useState<WorkstationDemoId>('studio');
+  const [expanded, setExpanded] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (w.requestIdleCallback) {
+      const id = w.requestIdleCallback(() => setMount3D(true), { timeout: 220 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const t = window.setTimeout(() => setMount3D(true), 120);
+    return () => window.clearTimeout(t);
+  }, []);
 
   return (
     <section
-      ref={ref as React.RefObject<HTMLElement>}
       id="home"
-      aria-label="GWL WebLab (Gwalior WebLab / Global WebLab) Hero"
-      className="relative min-h-screen flex items-center justify-center pt-24 pb-16 lg:py-0 overflow-hidden"
+      aria-label="GWL WebLab Hero"
+      className="relative pt-24 pb-16 sm:pt-28 sm:pb-20 lg:pt-32 lg:pb-24"
     >
-      {/* Background Radial Glow */}
-      <div
-        className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[650px] rounded-full blur-[140px] pointer-events-none -z-10 transition-colors duration-700"
-        style={{
-          background: isLight
-            ? `radial-gradient(circle, ${themeConfig.primaryColor}15 0%, ${themeConfig.accentColor}08 50%, transparent 75%)`
-            : `radial-gradient(circle, ${themeConfig.primaryColor}28 0%, ${themeConfig.accentColor}15 50%, transparent 75%)`
-        }}
-      />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center min-h-[calc(100vh-6rem)]">
-          {/* Left Hero Content with Synchronized Motion Sequence */}
-          <div className="lg:col-span-7 flex flex-col justify-center text-left z-10">
-            {/* Small text / badge with Theme-Adaptive Pill - Instant First Paint */}
-            <div className="flex flex-wrap items-center gap-2.5 mb-6">
-              <div
-                className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase backdrop-blur-md ${
-                  isLight
-                    ? 'bg-emerald-50 border border-emerald-300 text-emerald-800'
-                    : 'bg-emerald-950/40 border border-emerald-500/30 text-emerald-300'
-                }`}
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
-                {t.hero.badge}
-              </div>
-
-              <div
-                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono ${
-                  isLight
-                    ? 'bg-slate-100 border border-slate-300 text-slate-700'
-                    : 'bg-white/[0.04] border border-white/10 text-neutral-300'
-                }`}
-              >
-                <Zap className="w-3 h-3 text-emerald-500" />
-                <span className="text-emerald-600 font-semibold">{themeConfig.accentTag}</span>
-                <span className={`hidden sm:inline ${isLight ? 'text-slate-500' : 'text-neutral-400'}`}>• {themeConfig.personality}</span>
-              </div>
-            </div>
-
-            {/* Primary Headline - Instant First Paint */}
-            <h1
-              className={`font-display font-extrabold tracking-tight text-4xl sm:text-6xl xl:text-7xl leading-[1.08] mb-4 ${
-                isLight ? 'text-slate-950' : 'text-white'
-              }`}
-            >
-              <span>{t.hero.headlinePart1}</span>
-              <br />
-              <span className={isLight ? 'text-slate-950' : 'text-white'}>{t.hero.headlinePart2}</span>
-              <br />
-              <span className="theme-gradient-text">
-                {t.hero.headlineGradient}
-              </span>
-            </h1>
-
-            {/* Supporting Text */}
-            <p
-              className={`text-base sm:text-lg lg:text-xl font-normal leading-relaxed max-w-2xl mb-8 ${
-                isLight ? 'text-slate-700' : 'text-neutral-300'
-              }`}
-            >
-              {t.hero.subtitle}
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Copy Column */}
+          <div className="lg:col-span-6 text-left">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-400 mb-4">
+              Gwalior WebLab · Web &amp; Growth Studio
             </p>
 
-            {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-10">
+            <h1 className="font-display font-bold tracking-tight text-slate-950 dark:text-white text-[2.25rem] sm:text-5xl lg:text-[3.5rem] leading-[1.08] text-balance mb-5">
+              Fast websites and growth systems built to convert.
+            </h1>
+
+            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl mb-8">
+              We engineer high-speed websites, local Google SEO, and direct WhatsApp lead funnels
+              so your business looks credible and wins more customers every day.
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-10">
               <button
                 id="hero-start-project-btn"
+                type="button"
                 onClick={onStartProject}
-                className="group inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full text-base font-bold theme-btn-primary transition-all transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 cursor-pointer shadow-lg"
+                className="group min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm sm:text-base font-semibold transition-colors cursor-pointer"
               >
-                <span>{t.hero.primaryCta}</span>
-                <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+                <span>Start a Project</span>
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
               </button>
 
               <button
                 id="hero-view-plans-btn"
+                type="button"
                 onClick={onViewPlans}
-                className={`inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-base font-semibold backdrop-blur-md transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 cursor-pointer ${
-                  isLight
-                    ? 'text-slate-800 hover:text-slate-950 bg-slate-100 hover:bg-slate-200 border border-slate-300 shadow-xs'
-                    : 'text-neutral-200 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/25'
-                }`}
+                className="min-h-[48px] inline-flex items-center justify-center px-6 py-3 rounded-lg border border-slate-300 dark:border-white/15 bg-white dark:bg-white/[0.03] hover:bg-slate-50 dark:hover:bg-white/[0.07] text-slate-800 dark:text-slate-100 text-sm sm:text-base font-semibold transition-colors cursor-pointer"
               >
-                <span>{t.hero.secondaryCta}</span>
+                Estimate Cost &amp; Plans
               </button>
             </div>
 
-            {/* Trust highlights */}
-            <div
-              className={`flex flex-wrap items-center gap-6 pt-6 border-t text-xs sm:text-sm ${
-                isLight
-                  ? 'border-slate-200 text-slate-600'
-                  : 'border-white/10 text-neutral-400'
-              }`}
-            >
-              <div className="flex items-center gap-2">
-                <ShieldCheck className={`w-4 h-4 ${isLight ? 'text-emerald-600' : 'text-emerald-400'}`} />
-                <span className={isLight ? 'text-slate-700 font-medium' : ''}>{t.hero.trustHighPerf}</span>
+            <div className="grid grid-cols-3 gap-4 sm:gap-6 pt-6 border-t border-slate-200 dark:border-white/10 max-w-md">
+              <div>
+                <div className="font-display font-bold text-xl sm:text-2xl text-slate-950 dark:text-white tabular-nums">
+                  &lt; 1s
+                </div>
+                <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  Page load speed
+                </div>
               </div>
-              <div className="flex items-center gap-2">
-                <Sparkles className={`w-4 h-4 ${isLight ? 'text-emerald-600' : 'text-emerald-400'}`} />
-                <span className={isLight ? 'text-slate-700 font-medium' : ''}>{t.hero.trustConversion}</span>
+              <div>
+                <div className="font-display font-bold text-xl sm:text-2xl text-slate-950 dark:text-white tabular-nums">
+                  7–14d
+                </div>
+                <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  Typical launch
+                </div>
+              </div>
+              <div>
+                <div className="font-display font-bold text-xl sm:text-2xl text-slate-950 dark:text-white tabular-nums">
+                  100%
+                </div>
+                <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  Code ownership
+                </div>
               </div>
             </div>
-            {/* End Left Hero Wrapper */}
           </div>
 
-          {/* Right 3D Scene */}
-          <div className="lg:col-span-5 relative h-[420px] sm:h-[500px] lg:h-[620px] w-full flex flex-col items-center justify-center">
-            {/* Visualizer Mode Toggle */}
-            <div className="absolute top-2 z-20 flex items-center gap-1.5 p-1 rounded-full bg-slate-950/70 border border-white/10 backdrop-blur-xl shadow-lg">
-              <button
-                type="button"
-                onClick={() => setVisualMode('3d')}
-                className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                  visualMode === '3d'
-                    ? 'bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-bold shadow-sm'
-                    : 'text-neutral-400 hover:text-white'
-                }`}
-              >
-                <Box className="w-3.5 h-3.5" />
-                <span>3D Hologram Nexus</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setVisualMode('2d')}
-                className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                  visualMode === '2d'
-                    ? 'bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-bold shadow-sm'
-                    : 'text-neutral-400 hover:text-white'
-                }`}
-              >
-                <Layers className="w-3.5 h-3.5" />
-                <span>Growth Cards</span>
-              </button>
-            </div>
-
-            {/* Ambient ring accent behind 3D core */}
-            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-              <div className="w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] rounded-full border border-emerald-500/15 animate-spin-slow"></div>
-              <div className="w-[200px] h-[200px] sm:w-[280px] sm:h-[280px] rounded-full border border-amber-400/10 animate-spin-slow" style={{ animationDirection: 'reverse', animationDuration: '35s' }}></div>
-            </div>
-
-            {/* Render 3D WebGL Core lazily with instant 2D fallback */}
-            <div className="w-full h-full pt-10">
-              {visualMode === '3d' ? (
-                <Suspense fallback={<HeroCore2D isVisible={true} className="w-full h-full" />}>
-                  <HeroCore3D isVisible={isVisible} className="w-full h-full" />
+          {/* Right Interactive 3D Web Studio Workstation + Live Controls */}
+          <div className="lg:col-span-6">
+            <div className="relative w-full h-[340px] sm:h-[420px] lg:h-[470px] rounded-2xl border border-slate-200/90 dark:border-white/10 bg-gradient-to-b from-slate-100/80 to-slate-50/40 dark:from-[#0f1420] dark:to-[#0a0d14] overflow-hidden">
+              {mount3D ? (
+                <Suspense fallback={<WorkstationPlaceholder />}>
+                  <HeroCore3D
+                    isVisible={true}
+                    activeDemo={activeDemo}
+                    expanded={expanded}
+                    onToggleExpand={() => setExpanded((prev) => !prev)}
+                    className="w-full h-full"
+                  />
                 </Suspense>
               ) : (
-                <HeroCore2D isVisible={isVisible} className="w-full h-full" />
+                <WorkstationPlaceholder />
               )}
             </div>
+
+            {/* Interactive 3D Screen Switcher & Explode Controls */}
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+              <div
+                role="tablist"
+                aria-label="Switch 3D workstation screen preview"
+                className="inline-flex items-center gap-1 p-1 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#11151e]"
+              >
+                {SCREEN_PRESETS.map((preset) => (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeDemo === preset.id}
+                    onClick={() => setActiveDemo(preset.id)}
+                    className={`min-h-[34px] px-3 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                      activeDemo === preset.id
+                        ? 'bg-emerald-600 text-white'
+                        : 'text-slate-600 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5'
+                    }`}
+                  >
+                    {preset.label}
+                  </button>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setExpanded((prev) => !prev)}
+                className="min-h-[36px] inline-flex items-center gap-1.5 px-3 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#11151e] hover:bg-slate-50 dark:hover:bg-white/5 text-xs font-semibold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer"
+              >
+                {expanded ? (
+                  <>
+                    <Minimize2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                    <span>Assemble 3D</span>
+                  </>
+                ) : (
+                  <>
+                    <Maximize2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                    <span>Expand 3D</span>
+                  </>
+                )}
+              </button>
+            </div>
+            <p className="mt-2 text-[11px] text-slate-500 dark:text-slate-400">
+              Drag the 3D workstation to rotate, or switch live website demos above.
+            </p>
           </div>
         </div>
       </div>

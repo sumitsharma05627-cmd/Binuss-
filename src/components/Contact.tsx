@@ -145,10 +145,10 @@ export const Contact: React.FC<ContactProps> = ({ initialService, initialMessage
       ref={ref as React.RefObject<HTMLElement>}
       id="contact"
       aria-label="Contact GWL Weblab"
-      className="relative py-24 sm:py-32 overflow-hidden"
+      className="relative py-16 sm:py-28 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left Column: Heading & Context with Synchronized Sequence */}
           <div className="lg:col-span-5">
             <motion.div
@@ -184,7 +184,7 @@ export const Contact: React.FC<ContactProps> = ({ initialService, initialMessage
               initial={{ opacity: 0, y: 20 }}
               animate={stage >= 3 ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="glass-card rounded-2xl p-6 border border-white/10 space-y-4 mb-6"
+              className="glass-card rounded-2xl p-4 sm:p-6 border border-white/10 space-y-4 mb-6"
             >
               <div className="flex items-center gap-3 text-sm text-neutral-300">
                 <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-400">
@@ -245,7 +245,7 @@ export const Contact: React.FC<ContactProps> = ({ initialService, initialMessage
             transition={{ duration: 0.75, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7"
           >
-            <div className="glass-card rounded-2xl p-6 sm:p-10 border border-white/10 relative overflow-hidden">
+            <div className="glass-card rounded-2xl p-4 sm:p-10 border border-white/10 relative overflow-hidden">
               {isSubmitted ? (
                 <div className="text-center py-6 sm:py-8 animate-in fade-in zoom-in-95 duration-300">
                   {/* Polished 2D Confirmation Animation */}
@@ -440,7 +440,7 @@ export const Contact: React.FC<ContactProps> = ({ initialService, initialMessage
                     type="submit"
                     id="contact-submit-btn"
                     disabled={isSubmitting}
-                    className="w-full flex items-center justify-center gap-2.5 px-8 py-4 rounded-full text-sm sm:text-base font-bold theme-btn-primary transition-all disabled:opacity-50 cursor-pointer shadow-lg shadow-emerald-950/40 hover:scale-[1.01] active:scale-[0.99]"
+                    className="w-full min-h-[52px] flex items-center justify-center gap-2.5 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full text-sm sm:text-base font-bold theme-btn-primary transition-all disabled:opacity-50 cursor-pointer shadow-lg shadow-emerald-950/40 hover:scale-[1.01] active:scale-[0.99]"
                   >
                     {isSubmitting ? (
                       <span className="flex items-center gap-2">

@@ -55,7 +55,9 @@ export function use3DTilt({
       rafId.current = requestAnimationFrame(() => {
         setTiltStyle({
           transform: `perspective(${perspective}px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(${scale}, ${scale}, ${scale})`,
-          transition: 'transform 80ms ease-out',
+          transitionProperty: 'transform',
+          transitionDuration: '80ms',
+          transitionTimingFunction: 'ease-out',
           transformStyle: 'preserve-3d',
           willChange: 'transform'
         });
@@ -65,8 +67,10 @@ export function use3DTilt({
           const glareY = (y / rect.height) * 100;
           setGlareStyle({
             opacity: 0.35,
-            background: `radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.06) 40%, transparent 70%)`,
-            transition: 'opacity 150ms ease-out'
+            backgroundImage: `radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.06) 40%, transparent 70%)`,
+            transitionProperty: 'opacity',
+            transitionDuration: '150ms',
+            transitionTimingFunction: 'ease-out'
           });
         }
       });
@@ -85,11 +89,15 @@ export function use3DTilt({
     }
     setTiltStyle({
       transform: `perspective(${perspective}px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`,
-      transition: `transform ${speed}ms cubic-bezier(0.16, 1, 0.3, 1)`
+      transitionProperty: 'transform',
+      transitionDuration: `${speed}ms`,
+      transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)'
     });
     setGlareStyle({
       opacity: 0,
-      transition: `opacity ${speed}ms ease-out`
+      transitionProperty: 'opacity',
+      transitionDuration: `${speed}ms`,
+      transitionTimingFunction: 'ease-out'
     });
   }, [perspective, speed]);
 

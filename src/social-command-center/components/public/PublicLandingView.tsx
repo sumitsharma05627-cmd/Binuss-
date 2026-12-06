@@ -24,7 +24,9 @@ import {
   ExternalLink,
   Bot,
   Copy,
-  Check
+  Check,
+  Menu,
+  X
 } from 'lucide-react';
 
 interface PublicLandingViewProps {
@@ -46,6 +48,7 @@ export const PublicLandingView: React.FC<PublicLandingViewProps> = ({
 
   const [activeFeatureTab, setActiveFeatureTab] = useState<'composer' | 'calendar' | 'inbox' | 'ai' | 'analytics'>('composer');
   const [copiedRls, setCopiedRls] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   const handleCopyRls = () => {
     const rlsSql = `-- Row Level Security (RLS) Enforcement
@@ -143,53 +146,56 @@ CREATE POLICY "Users can only publish to verified owned channels"
     }`}>
       {/* 1. TOP GLOBAL NAVIGATION */}
       <header className={`sticky top-0 z-40 border-b backdrop-blur-xl transition-colors ${
-        isLight ? 'bg-white/90 border-slate-200' : 'bg-[#060913]/90 border-slate-800/80'
+        isLight ? 'bg-white/95 border-slate-200' : 'bg-[#060913]/95 border-slate-800/80'
       }`}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-slate-950 font-bold shadow-md shadow-cyan-500/20">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center text-slate-950 font-bold shadow-md shadow-cyan-500/20 shrink-0">
               <Share2 className="w-5 h-5 text-white" />
             </div>
-            <div>
-              <span className="font-display font-extrabold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white">
+            <div className="min-w-0">
+              <span className="block font-display font-extrabold text-sm sm:text-base tracking-tight text-slate-900 dark:text-white truncate">
                 Gwalior Web Labs
               </span>
-              <span className="block text-[10px] font-mono text-cyan-600 dark:text-cyan-400 font-semibold leading-none">
+              <span className="block text-[10px] font-mono text-cyan-600 dark:text-cyan-400 font-semibold leading-none truncate">
                 Social Command Center
               </span>
             </div>
           </div>
 
-          <nav className="hidden md:flex items-center gap-6 text-xs font-semibold text-slate-600 dark:text-slate-300">
-            <a href="#features" className="hover:text-cyan-500 transition-colors">Features</a>
-            <a href="#platforms" className="hover:text-cyan-500 transition-colors">Supported Platforms</a>
-            <a href="#pricing" className="hover:text-cyan-500 transition-colors">Plans & Pricing</a>
-            <a href="#security" className="hover:text-cyan-500 transition-colors">Architecture & Security</a>
+          <nav className="hidden lg:flex items-center gap-5 text-xs font-semibold text-slate-600 dark:text-slate-300">
+            <a href="#features" className="hover:text-cyan-500 transition-colors whitespace-nowrap">Features</a>
+            <a href="#platforms" className="hover:text-cyan-500 transition-colors whitespace-nowrap">Platforms</a>
+            <a href="#pricing" className="hover:text-cyan-500 transition-colors whitespace-nowrap">Pricing</a>
+            <a href="#security" className="hover:text-cyan-500 transition-colors whitespace-nowrap">Security</a>
             <button
+              type="button"
               onClick={() => onOpenHelp && onOpenHelp()}
-              className="hover:text-cyan-500 transition-colors cursor-pointer"
+              className="hover:text-cyan-500 transition-colors cursor-pointer whitespace-nowrap"
             >
               Docs & Help
             </button>
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
+              type="button"
               onClick={onBackToWebsite}
-              className={`hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer ${
-                isLight 
-                  ? 'bg-slate-100 hover:bg-slate-200 border-slate-300 text-slate-700' 
+              className={`hidden sm:inline-flex items-center gap-1.5 px-3 min-h-[38px] rounded-xl border text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                isLight
+                  ? 'bg-slate-100 hover:bg-slate-200 border-slate-300 text-slate-700'
                   : 'bg-slate-800/80 hover:bg-slate-700 border-slate-700 text-slate-300'
               }`}
               title="Return to Digital Agency Services"
             >
-              <Globe className="w-3.5 h-3.5 text-emerald-400" />
-              <span>Agency Site</span>
+              <Globe className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+              <span>Agency</span>
             </button>
 
             <button
+              type="button"
               onClick={() => openAuthModal('login')}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all border cursor-pointer ${
+              className={`px-3 sm:px-3.5 min-h-[40px] sm:min-h-[38px] rounded-xl text-xs font-bold transition-all border cursor-pointer whitespace-nowrap ${
                 isLight
                   ? 'bg-slate-100 hover:bg-slate-200 border-slate-300 text-slate-900'
                   : 'bg-slate-800 hover:bg-slate-700 border-slate-700 text-white'
@@ -199,13 +205,104 @@ CREATE POLICY "Users can only publish to verified owned channels"
             </button>
 
             <button
+              type="button"
               onClick={() => openAuthModal('register')}
-              className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-400 hover:to-teal-400 text-slate-950 font-extrabold text-xs shadow-md shadow-cyan-500/20 cursor-pointer transition-all"
+              className="px-3 sm:px-4 min-h-[40px] sm:min-h-[38px] rounded-xl bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-400 hover:to-teal-400 text-slate-950 font-extrabold text-xs shadow-md shadow-cyan-500/20 cursor-pointer transition-all whitespace-nowrap"
             >
-              Create Account
+              <span className="sm:hidden">Join</span>
+              <span className="hidden sm:inline">Create Account</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileNavOpen((prev) => !prev)}
+              aria-label={mobileNavOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileNavOpen}
+              className={`lg:hidden min-h-[40px] min-w-[40px] flex items-center justify-center rounded-xl border transition-colors cursor-pointer ${
+                isLight
+                  ? 'bg-slate-100 hover:bg-slate-200 border-slate-300 text-slate-800'
+                  : 'bg-slate-800/80 hover:bg-slate-700 border-slate-700 text-slate-200'
+              }`}
+            >
+              {mobileNavOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
+
+        {/* Mobile & Tablet Navigation Drawer */}
+        {mobileNavOpen && (
+          <div
+            className={`lg:hidden border-t px-4 py-3 space-y-2 ${
+              isLight
+                ? 'bg-white border-slate-200 text-slate-900'
+                : 'bg-[#080d1a] border-slate-800 text-slate-100'
+            }`}
+          >
+            <div className="grid grid-cols-2 gap-1.5">
+              <a
+                href="#features"
+                onClick={() => setMobileNavOpen(false)}
+                className={`min-h-[42px] flex items-center px-3 rounded-xl text-xs font-semibold ${
+                  isLight ? 'hover:bg-slate-100 text-slate-800' : 'hover:bg-slate-800 text-slate-200'
+                }`}
+              >
+                Features
+              </a>
+              <a
+                href="#platforms"
+                onClick={() => setMobileNavOpen(false)}
+                className={`min-h-[42px] flex items-center px-3 rounded-xl text-xs font-semibold ${
+                  isLight ? 'hover:bg-slate-100 text-slate-800' : 'hover:bg-slate-800 text-slate-200'
+                }`}
+              >
+                Supported Platforms
+              </a>
+              <a
+                href="#pricing"
+                onClick={() => setMobileNavOpen(false)}
+                className={`min-h-[42px] flex items-center px-3 rounded-xl text-xs font-semibold ${
+                  isLight ? 'hover:bg-slate-100 text-slate-800' : 'hover:bg-slate-800 text-slate-200'
+                }`}
+              >
+                Plans & Pricing
+              </a>
+              <a
+                href="#security"
+                onClick={() => setMobileNavOpen(false)}
+                className={`min-h-[42px] flex items-center px-3 rounded-xl text-xs font-semibold ${
+                  isLight ? 'hover:bg-slate-100 text-slate-800' : 'hover:bg-slate-800 text-slate-200'
+                }`}
+              >
+                Architecture & Security
+              </a>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileNavOpen(false);
+                  if (onOpenHelp) onOpenHelp();
+                }}
+                className={`min-h-[42px] flex items-center px-3 rounded-xl text-xs font-semibold text-left cursor-pointer ${
+                  isLight ? 'hover:bg-slate-100 text-slate-800' : 'hover:bg-slate-800 text-slate-200'
+                }`}
+              >
+                Docs & Help
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileNavOpen(false);
+                  onBackToWebsite();
+                }}
+                className={`min-h-[42px] flex items-center gap-1.5 px-3 rounded-xl text-xs font-bold text-left cursor-pointer ${
+                  isLight ? 'bg-emerald-50 text-emerald-800' : 'bg-emerald-500/15 text-emerald-300'
+                }`}
+              >
+                <Globe className="w-3.5 h-3.5 shrink-0" />
+                <span>Agency Website</span>
+              </button>
+            </div>
+          </div>
+        )}
       </header>
 
       {/* 2. HERO SECTION */}

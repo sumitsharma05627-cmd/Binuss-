@@ -25,7 +25,7 @@ export const Footer: React.FC = () => {
   ];
 
   return (
-    <footer className="relative bg-[#04060a] border-t border-white/5 pt-16 pb-12 text-sm text-neutral-400">
+    <footer className="relative bg-[#04060a] border-t border-white/5 pt-14 sm:pt-16 pb-24 sm:pb-12 text-sm text-neutral-400">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-white/5">
           {/* Brand Info */}
@@ -122,7 +122,7 @@ export const Footer: React.FC = () => {
             <span>Production-Ready Agency Architecture</span>
             <button
               onClick={scrollToTop}
-              className="p-2 rounded-full bg-white/5 hover:bg-emerald-400/20 text-neutral-400 hover:text-emerald-300 transition-colors cursor-pointer"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-white/5 hover:bg-emerald-400/20 text-neutral-400 hover:text-emerald-300 transition-colors cursor-pointer"
               aria-label={t.footer.backToTop}
             >
               <ArrowUp className="w-4 h-4" />

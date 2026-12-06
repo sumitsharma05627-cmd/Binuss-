@@ -13,7 +13,7 @@ export const AppModeSwitcherDock: React.FC<AppModeSwitcherDockProps> = ({
   return (
     <aside
       aria-label="App mode switcher"
-      className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-auto"
+      className="hidden sm:block fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-auto"
     >
       <div className="flex items-center gap-1.5 p-1.5 rounded-full bg-slate-950/90 border border-slate-700/80 backdrop-blur-2xl shadow-[0_12px_40px_rgba(0,0,0,0.6)]">
         {/* Traditional Website Button */}

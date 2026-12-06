@@ -264,13 +264,14 @@ export const ServiceIcon3D: React.FC<ServiceIcon3DProps> = ({
     }
 
     let animationId: number;
-    let clock = new THREE.Clock();
+    const timer = new THREE.Timer();
     let entranceProgress = isVisibleRef.current ? 0.4 : 0.0;
 
-    const animate = () => {
+    const animate = (timestamp?: number) => {
       animationId = requestAnimationFrame(animate);
-      const delta = clock.getDelta();
-      const elapsed = clock.getElapsedTime();
+      timer.update(timestamp);
+      const delta = timer.getDelta();
+      const elapsed = timer.getElapsed();
 
       // Synchronized entrance progress
       const targetEntrance = isVisibleRef.current ? 1.0 : 0.0;

@@ -82,12 +82,13 @@ export const BackgroundParticles3D: React.FC = () => {
     window.addEventListener('scroll', onScroll, { passive: true });
 
     let animId: number;
-    let clock = new THREE.Clock();
+    const timer = new THREE.Timer();
 
-    const animate = () => {
+    const animate = (timestamp?: number) => {
       animId = requestAnimationFrame(animate);
       if (document.hidden) return;
-      const delta = Math.min(clock.getDelta(), 0.05);
+      timer.update(timestamp);
+      const delta = Math.min(timer.getDelta(), 0.05);
 
       scrollY += (targetScrollY - scrollY) * 0.05;
 
